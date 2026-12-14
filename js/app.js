@@ -217,3 +217,91 @@ Object.keys(extraTranslations).forEach(function (lang) {
 });
 
 setLanguage(localStorage.getItem("unknown-language") || "en");
+
+
+/* ===== UNKNOWN AUTH SYSTEM ===== */
+(() => {
+  const nameInput = document.getElementById("auth-name");
+  const emailInput = document.getElementById("auth-email");
+  const passwordInput = document.getElementById("auth-password");
+  const message = document.getElementById("auth-message");
+  const signup = document.getElementById("auth-signup");
+  const login = document.getElementById("auth-login");
+  const logout = document.getElementById("auth-logout");
+
+  if (!nameInput || !emailInput || !passwordInput || !message ||
+      !signup || !login || !logout) return;
+
+  const say = (text) => { message.textContent = text; };
+
+  async function refreshAuth() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) { say(error.message); return; }
+    const loggedIn = !!data.session;
+    nameInput.hidden = loggedIn;
+    emailInput.hidden = loggedIn;
+    passwordInput.hidden = loggedIn;
+    signup.hidden = loggedIn;
+    login.hidden = loggedIn;
+    logout.hidden = !loggedIn;
+    if (loggedIn) say("You are signed in.");
+  }
+
+  signup.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const displayName = nameInput.value.trim();
+
+    if (!displayName || !email || password.length < 6) {
+      say("Enter a display name, valid email, and password (at least 6 characters).");
+      return;
+    }
+
+    signup.disabled = true;
+    say("Creating account...");
+    try {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: displayName } }
+      });
+      if (error) throw error;
+      say(data.session
+        ? "Account created. You are signed in."
+        : "Account created. Check your email to confirm your address.");
+      await refreshAuth();
+    } catch (error) {
+      say(error.message);
+    } finally {
+      signup.disabled = false;
+    }
+  });
+
+  login.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (!email || !password) { say("Enter your email and password."); return; }
+
+    login.disabled = true;
+    say("Signing in...");
+    try {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      say("Signed in successfully.");
+      await refreshAuth();
+    } catch (error) {
+      say(error.message);
+    } finally {
+      login.disabled = false;
+    }
+  });
+
+  logout.addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+    say(error ? error.message : "Signed out.");
+    await refreshAuth();
+  });
+
+  supabaseClient.auth.onAuthStateChange(() => refreshAuth());
+  refreshAuth();
+})();

@@ -113,7 +113,17 @@
     <div class="section-label" data-i18n="joinLabel">04 / YOUR STORY STARTS HERE</div>
     <h2 data-i18n="joinTitle">You have something<br>to share.</h2>
     <p data-i18n="joinText">Become part of the archive. Your story matters.</p>
-    <a href="mailto:hello@example.com" class="primary-button" data-i18n="create">Create your account ↗️</a>
+    <div class="auth-panel" id="auth-panel">
+      <input id="auth-name" type="text" placeholder="Display name" autocomplete="nickname">
+      <input id="auth-email" type="email" placeholder="Email" autocomplete="email">
+      <input id="auth-password" type="password" placeholder="Password" autocomplete="new-password">
+      <div class="auth-buttons">
+        <button id="auth-signup" type="button">Create account</button>
+        <button id="auth-login" type="button">Log in</button>
+        <button id="auth-logout" type="button" hidden>Log out</button>
+      </div>
+      <p id="auth-message" role="status"></p>
+    </div>
     <small data-i18n="approval">All submissions are reviewed before publication.</small>
   </section>
 </main>
