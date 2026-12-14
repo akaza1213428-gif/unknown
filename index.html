@@ -38,7 +38,7 @@
       <span data-i18n="eyebrow">A DIGITAL ARCHIVE OF HUMAN STORIES</span>
     </div>
 
-    <h1>
+    <h1 data-i18n="heroTitle">
       EVERYONE HAS<br>
       A STORY.<br>
       <span>NOT EVERY STORY<br>HAS A NAME.</span>
@@ -54,8 +54,8 @@
     </div>
 
     <div class="hero-bottom">
-      <span>EST. 2026</span>
-      <span>ANONYMOUS · HUMAN · UNKNOWN</span>
+      <span data-i18n="established">EST. 2026</span>
+      <span data-i18n="identity">ANONYMOUS · HUMAN · UNKNOWN</span>
     </div>
   </section>
 
@@ -73,14 +73,14 @@
         <div class="section-label" data-i18n="collection">02 / THE COLLECTION</div>
         <h2 data-i18n="archiveTitle">Explore the unknown.</h2>
       </div>
-      <span class="count">03 COLLECTIONS</span>
+      <span data-i18n="count" class="count">03 COLLECTIONS</span>
     </div>
 
     <div class="collection-grid">
       <article class="collection-card">
         <div class="card-number">01</div>
         <div class="card-icon">◈</div>
-        <h3>THE ARCHIVE</h3>
+        <h3 data-i18n="archiveName">THE ARCHIVE</h3>
         <p data-i18n="archiveDesc">Stories, discoveries and things worth remembering.</p>
         <a href="#account" data-i18n="open">Explore collection ↗️</a>
       </article>
@@ -88,7 +88,7 @@
       <article class="collection-card featured">
         <div class="card-number">02</div>
         <div class="card-icon">◎</div>
-        <h3>UNSAID</h3>
+        <h3 data-i18n="unsaidName">UNSAID</h3>
         <p data-i18n="unsaidDesc">Thoughts and stories shared without a public identity.</p>
         <a href="#account" data-i18n="open">Explore collection ↗️</a>
       </article>
@@ -96,7 +96,7 @@
       <article class="collection-card">
         <div class="card-number">03</div>
         <div class="card-icon">⌘</div>
-        <h3>UNSOLVED</h3>
+        <h3 data-i18n="unsolvedName">UNSOLVED</h3>
         <p data-i18n="unsolvedDesc">Mysteries, questions and stories without answers.</p>
         <a href="#account" data-i18n="open">Explore collection ↗️</a>
       </article>
@@ -106,7 +106,7 @@
   <section class="quote" id="mysteries">
     <div class="section-label" data-i18n="thought">03 / A THOUGHT</div>
     <h2 data-i18n="quote">The truth is not always<br>what we see.</h2>
-    <span>— UNKNOWN</span>
+    <span data-i18n="unknown">— UNKNOWN</span>
   </section>
 
   <section class="join" id="account">
@@ -120,10 +120,11 @@
 
 <footer>
   <a class="logo" href="#">UNKNOWN<span>.</span></a>
-  <p>THE HUMAN ARCHIVE ©️ 2026</p>
+  <p data-i18n="footerText">THE HUMAN ARCHIVE ©️ 2026</p>
   <a href="#about" data-i18n="footer">ABOUT UNKNOWN ↗️</a>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
