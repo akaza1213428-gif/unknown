@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>UNKNOWN — The Human Archive</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#">UNKNOWN<span>.</span></a>
+
+  <nav>
+    <a href="#archive" data-i18n="archive">Archive</a>
+    <a href="#about" data-i18n="about">About</a>
+    <a href="#mysteries" data-i18n="mysteries">Mysteries</a>
+  </nav>
+
+  <div class="nav-actions">
+    <select id="language" aria-label="Language">
+      <option value="en">EN</option>
+      <option value="ar">AR</option>
+      <option value="ru">RU</option>
+    </select>
+    <a href="#account" class="login" data-i18n="login">Log in</a>
+    <a href="#account" class="signup" data-i18n="signup">Join us ↗️</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="live-dot"></span>
+      <span data-i18n="eyebrow">A DIGITAL ARCHIVE OF HUMAN STORIES</span>
+    </div>
+
+    <h1>
+      EVERYONE HAS<br>
+      A STORY.<br>
+      <span>NOT EVERY STORY<br>HAS A NAME.</span>
+    </h1>
+
+    <p class="hero-description" data-i18n="description">
+      A place for untold stories, hidden thoughts and mysteries waiting to be discovered.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#archive" class="primary-button" data-i18n="explore">Explore the archive ↗️</a>
+      <a href="#about" class="secondary-button" data-i18n="discover">Discover UNKNOWN</a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>EST. 2026</span>
+      <span>ANONYMOUS · HUMAN · UNKNOWN</span>
+    </div>
+  </section>
+
+  <section class="intro" id="about">
+    <div class="section-label" data-i18n="manifesto">01 / OUR MANIFESTO</div>
+    <h2 data-i18n="manifestoTitle">Some stories deserve<br>to be heard.</h2>
+    <p data-i18n="manifestoText">
+      UNKNOWN is a digital space where people share stories, explore mysteries and discover perspectives beyond their own.
+    </p>
+  </section>
+
+  <section class="archive" id="archive">
+    <div class="section-heading">
+      <div>
+        <div class="section-label" data-i18n="collection">02 / THE COLLECTION</div>
+        <h2 data-i18n="archiveTitle">Explore the unknown.</h2>
+      </div>
+      <span class="count">03 COLLECTIONS</span>
+    </div>
+
+    <div class="collection-grid">
+      <article class="collection-card">
+        <div class="card-number">01</div>
+        <div class="card-icon">◈</div>
+        <h3>THE ARCHIVE</h3>
+        <p data-i18n="archiveDesc">Stories, discoveries and things worth remembering.</p>
+        <a href="#account" data-i18n="open">Explore collection ↗️</a>
+      </article>
+
+      <article class="collection-card featured">
+        <div class="card-number">02</div>
+        <div class="card-icon">◎</div>
+        <h3>UNSAID</h3>
+        <p data-i18n="unsaidDesc">Thoughts and stories shared without a public identity.</p>
+        <a href="#account" data-i18n="open">Explore collection ↗️</a>
+      </article>
+
+      <article class="collection-card">
+        <div class="card-number">03</div>
+        <div class="card-icon">⌘</div>
+        <h3>UNSOLVED</h3>
+        <p data-i18n="unsolvedDesc">Mysteries, questions and stories without answers.</p>
+        <a href="#account" data-i18n="open">Explore collection ↗️</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="quote" id="mysteries">
+    <div class="section-label" data-i18n="thought">03 / A THOUGHT</div>
+    <h2 data-i18n="quote">The truth is not always<br>what we see.</h2>
+    <span>— UNKNOWN</span>
+  </section>
+
+  <section class="join" id="account">
+    <div class="section-label" data-i18n="joinLabel">04 / YOUR STORY STARTS HERE</div>
+    <h2 data-i18n="joinTitle">You have something<br>to share.</h2>
+    <p data-i18n="joinText">Become part of the archive. Your story matters.</p>
+    <a href="mailto:hello@example.com" class="primary-button" data-i18n="create">Create your account ↗️</a>
+    <small data-i18n="approval">All submissions are reviewed before publication.</small>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#">UNKNOWN<span>.</span></a>
+  <p>THE HUMAN ARCHIVE ©️ 2026</p>
+  <a href="#about" data-i18n="footer">ABOUT UNKNOWN ↗️</a>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
