@@ -283,7 +283,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
         options: {
           data: { display_name: displayName },
           captchaToken: token,
-          emailRedirectTo: window.location.origin
+          emailRedirectTo: `${window.location.origin}${window.location.pathname}`
         }
       });
       if (error) throw error;
