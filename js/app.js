@@ -228,11 +228,22 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   const signup = document.getElementById("auth-signup");
   const login = document.getElementById("auth-login");
   const logout = document.getElementById("auth-logout");
+  const captchaBox = document.querySelector(".h-captcha");
 
   if (!nameInput || !emailInput || !passwordInput || !message ||
-      !signup || !login || !logout) return;
+      !signup || !login || !logout || !captchaBox) return;
 
-  const say = (text) => { message.textContent = text; };
+  let captchaToken = "";
+
+  window.unknownCaptchaCallback = token => { captchaToken = token; };
+  window.unknownCaptchaExpired = () => { captchaToken = ""; };
+
+  const say = text => { message.textContent = text; };
+
+  function resetCaptcha() {
+    captchaToken = "";
+    if (window.hcaptcha) window.hcaptcha.reset();
+  }
 
   async function refreshAuth() {
     const { data, error } = await supabaseClient.auth.getSession();
@@ -244,6 +255,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     signup.hidden = loggedIn;
     login.hidden = loggedIn;
     logout.hidden = !loggedIn;
+    captchaBox.hidden = loggedIn;
     if (loggedIn) say("You are signed in.");
   }
 
@@ -256,14 +268,23 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       say("Enter a display name, valid email, and password (at least 6 characters).");
       return;
     }
+    if (!captchaToken) {
+      say("Please complete the CAPTCHA first.");
+      return;
+    }
 
     signup.disabled = true;
     say("Creating account...");
+    const token = captchaToken;
     try {
       const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
-        options: { data: { display_name: displayName } }
+        options: {
+          data: { display_name: displayName },
+          captchaToken: token,
+          emailRedirectTo: window.location.origin
+        }
       });
       if (error) throw error;
       say(data.session
@@ -273,6 +294,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     } catch (error) {
       say(error.message);
     } finally {
+      resetCaptcha();
       signup.disabled = false;
     }
   });
@@ -280,18 +302,31 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   login.addEventListener("click", async () => {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    if (!email || !password) { say("Enter your email and password."); return; }
+    if (!email || !password) {
+      say("Enter your email and password.");
+      return;
+    }
+    if (!captchaToken) {
+      say("Please complete the CAPTCHA first.");
+      return;
+    }
 
     login.disabled = true;
     say("Signing in...");
+    const token = captchaToken;
     try {
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+        options: { captchaToken: token }
+      });
       if (error) throw error;
       say("Signed in successfully.");
       await refreshAuth();
     } catch (error) {
       say(error.message);
     } finally {
+      resetCaptcha();
       login.disabled = false;
     }
   });
