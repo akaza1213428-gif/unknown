@@ -219,10 +219,9 @@ Object.keys(extraTranslations).forEach(function (lang) {
 setLanguage(localStorage.getItem("unknown-language") || "en");
 
 
-/* ===== UNKNOWN AUTH SYSTEM ===== */
+/* ===== UNKNOWN USERNAME AUTH SYSTEM ===== */
 (() => {
-  const nameInput = document.getElementById("auth-name");
-  const emailInput = document.getElementById("auth-email");
+  const usernameInput = document.getElementById("auth-name");
   const passwordInput = document.getElementById("auth-password");
   const message = document.getElementById("auth-message");
   const signup = document.getElementById("auth-signup");
@@ -230,15 +229,14 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   const logout = document.getElementById("auth-logout");
   const captchaBox = document.querySelector(".h-captcha");
 
-  if (!nameInput || !emailInput || !passwordInput || !message ||
+  if (!usernameInput || !passwordInput || !message ||
       !signup || !login || !logout || !captchaBox) return;
 
   let captchaToken = "";
-
   window.unknownCaptchaCallback = token => { captchaToken = token; };
   window.unknownCaptchaExpired = () => { captchaToken = ""; };
 
-  const say = text => { message.textContent = text; };
+  const say = value => { message.textContent = value; };
 
   function resetCaptcha() {
     captchaToken = "";
@@ -247,101 +245,90 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
 
   async function refreshAuth() {
     const { data, error } = await supabaseClient.auth.getSession();
-    if (error) { say(error.message); return; }
+    if (error) {
+      say("Could not check your session. Try again.");
+      return;
+    }
+
     const loggedIn = !!data.session;
-    nameInput.hidden = loggedIn;
-    emailInput.hidden = loggedIn;
+    usernameInput.hidden = loggedIn;
     passwordInput.hidden = loggedIn;
     signup.hidden = loggedIn;
     login.hidden = loggedIn;
     logout.hidden = !loggedIn;
     captchaBox.hidden = loggedIn;
+
     if (loggedIn) say("You are signed in.");
   }
 
-  signup.addEventListener("click", async () => {
-    const email = emailInput.value.trim();
+  async function authenticate(action) {
+    const username = usernameInput.value.trim().toLowerCase();
     const password = passwordInput.value;
-    const displayName = nameInput.value.trim();
 
-    if (!displayName || !email || password.length < 6) {
-      say("Enter a display name, valid email, and password (at least 6 characters).");
+    if (!/^[a-z0-9_]{3,24}$/.test(username) || password.length < 6) {
+      say("Use a username of 3–24 letters, numbers or underscores, and a password of at least 6 characters.");
       return;
     }
+
     if (!captchaToken) {
       say("Please complete the CAPTCHA first.");
       return;
     }
 
-    signup.disabled = true;
-    say("Creating account...");
-    const token = captchaToken;
+    const button = action === "signup" ? signup : login;
+    button.disabled = true;
+    say(action === "signup" ? "Creating account..." : "Signing in...");
+
     try {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { display_name: displayName },
-          captchaToken: token,
-          emailRedirectTo: 'https://akaza1213428-gif.github.io/unknown/'
+      const { data, error } = await supabaseClient.functions.invoke("username-auth", {
+        body: {
+          action,
+          username,
+          password,
+          captchaToken
         }
       });
+
       if (error) throw error;
-      say(data.session
-        ? "Account created. You are signed in."
-        : "Account created. Check your email to confirm your address.");
-      await refreshAuth();
+
+      if (data && data.session) {
+        const { error: sessionError } = await supabaseClient.auth.setSession({
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token
+        });
+
+        if (sessionError) throw sessionError;
+
+        say(action === "signup"
+          ? "Account created. You are signed in."
+          : "Signed in successfully.");
+
+        await refreshAuth();
+      } else if (data && data.created && data.needsLogin) {
+        say("Account created. Complete a new CAPTCHA, then log in.");
+      } else {
+        throw new Error((data && data.error) || "Authentication failed. Please try again.");
+      }
     } catch (error) {
-      say(error.message);
+      say(error && error.message ? error.message : "Authentication failed. Please try again.");
     } finally {
       resetCaptcha();
-      signup.disabled = false;
+      button.disabled = false;
     }
-  });
+  }
 
-  login.addEventListener("click", async () => {
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email || !password) {
-      say("Enter your email and password.");
-      return;
-    }
-    if (!captchaToken) {
-      say("Please complete the CAPTCHA first.");
-      return;
-    }
-
-    login.disabled = true;
-    say("Signing in...");
-    const token = captchaToken;
-    try {
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password,
-        options: { captchaToken: token }
-      });
-      if (error) throw error;
-      say("Signed in successfully.");
-      await refreshAuth();
-    } catch (error) {
-      say(error.message);
-    } finally {
-      resetCaptcha();
-      login.disabled = false;
-    }
-  });
+  signup.addEventListener("click", () => authenticate("signup"));
+  login.addEventListener("click", () => authenticate("login"));
 
   logout.addEventListener("click", async () => {
     const { error } = await supabaseClient.auth.signOut();
-    say(error ? error.message : "Signed out.");
+    say(error ? "Could not sign out. Try again." : "Signed out.");
     await refreshAuth();
   });
 
   supabaseClient.auth.onAuthStateChange(() => refreshAuth());
   refreshAuth();
 })();
-
-
 
 /* ===== UNKNOWN ARCHIVE + COMPLETE UI TRANSLATIONS ===== */
 (() => {
@@ -351,7 +338,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       open:"Explore collection ↗️", close:"Close ✕", addStory:"Add your story +",
       submitTitle:"Share your story", reviewNote:"Your story will be reviewed before publication.",
       storyTitle:"Story title", storyBody:"Write your story...", anonymous:"Publish anonymously",
-      sendStory:"Submit for review", displayName:"Display name", email:"Email", password:"Password",
+      sendStory:"Submit for review", username:"Username", password:"Password",
       createAccount:"Create account", login:"Log in", logout:"Log out",
       loadingPosts:"Loading stories...", noPosts:"No published stories yet.",
       postsError:"Could not load stories. Please try again.",
@@ -360,7 +347,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       sending:"Submitting your story...", submitted:"Your story was submitted for review.",
       submitError:"Could not submit your story. Please try again.",
       signedIn:"You are signed in.", signedOut:"You are signed out.",
-      signupWait:"Creating your account...", signupDone:"Account created. Check your email if confirmation is required.",
+      signupWait:"Creating your account...", signupDone:"Account created. You can now log in.",
       loginWait:"Signing in...", loginDone:"Signed in successfully.",
       authError:"Authentication failed. Please check your details and try again."
     },
@@ -369,7 +356,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       open:"استكشف الأرشيف ↗️", close:"إغلاق ✕", addStory:"أضف قصتك +",
       submitTitle:"شارك قصتك", reviewNote:"ستتم مراجعة قصتك قبل نشرها.",
       storyTitle:"عنوان القصة", storyBody:"اكتب قصتك هنا...", anonymous:"النشر دون إظهار الهوية",
-      sendStory:"إرسال للمراجعة", displayName:"الاسم المعروض", email:"البريد الإلكتروني", password:"كلمة المرور",
+      sendStory:"إرسال للمراجعة", username:"اسم المستخدم", password:"كلمة المرور",
       createAccount:"إنشاء حساب", login:"تسجيل الدخول", logout:"تسجيل الخروج",
       loadingPosts:"جارٍ تحميل القصص...", noPosts:"لا توجد قصص منشورة حتى الآن.",
       postsError:"تعذر تحميل القصص. حاول مرة أخرى.",
@@ -378,7 +365,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       sending:"جارٍ إرسال قصتك...", submitted:"تم إرسال قصتك للمراجعة.",
       submitError:"تعذر إرسال القصة. حاول مرة أخرى.",
       signedIn:"تم تسجيل الدخول.", signedOut:"تم تسجيل الخروج.",
-      signupWait:"جارٍ إنشاء الحساب...", signupDone:"تم إنشاء الحساب. راجع بريدك إذا طُلب تأكيده.",
+      signupWait:"جارٍ إنشاء الحساب...", signupDone:"تم إنشاء الحساب. يمكنك تسجيل الدخول الآن.",
       loginWait:"جارٍ تسجيل الدخول...", loginDone:"تم تسجيل الدخول بنجاح.",
       authError:"تعذر تسجيل الدخول. راجع بياناتك وحاول مرة أخرى."
     },
@@ -387,7 +374,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       open:"Открыть архив ↗️", close:"Закрыть ✕", addStory:"Добавить свою историю +",
       submitTitle:"Поделитесь своей историей", reviewNote:"Перед публикацией история пройдет проверку.",
       storyTitle:"Название истории", storyBody:"Напишите свою историю...", anonymous:"Опубликовать анонимно",
-      sendStory:"Отправить на проверку", displayName:"Отображаемое имя", email:"Электронная почта", password:"Пароль",
+      sendStory:"Отправить на проверку", username:"Имя пользователя", password:"Пароль",
       createAccount:"Создать аккаунт", login:"Войти", logout:"Выйти",
       loadingPosts:"Загрузка историй...", noPosts:"Пока нет опубликованных историй.",
       postsError:"Не удалось загрузить истории. Попробуйте ещё раз.",
@@ -396,7 +383,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       sending:"Отправка истории...", submitted:"История отправлена на проверку.",
       submitError:"Не удалось отправить историю. Попробуйте ещё раз.",
       signedIn:"Вы вошли в аккаунт.", signedOut:"Вы вышли из аккаунта.",
-      signupWait:"Создание аккаунта...", signupDone:"Аккаунт создан. При необходимости подтвердите почту.",
+      signupWait:"Создание аккаунта...", signupDone:"Аккаунт создан. Теперь можно войти.",
       loginWait:"Вход...", loginDone:"Вход выполнен.",
       authError:"Не удалось войти. Проверьте данные и попробуйте снова."
     }
@@ -668,7 +655,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       anonymous:"Publish anonymously", sendStory:"Submit for review",
       footerText:"THE HUMAN ARCHIVE ©️ 2026",
       footer:"ABOUT UNKNOWN ↗️",
-      displayName:"Display name", email:"Email", password:"Password",
+      username:"Username", password:"Password",
       storyTitle:"Story title", storyBody:"Write your story..."
     },
     ar: {
@@ -700,7 +687,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       sendStory:"إرسال للمراجعة",
       footerText:"الأرشيف الإنساني ©️ 2026",
       footer:"عن UNKNOWN ↗️",
-      displayName:"الاسم المعروض", email:"البريد الإلكتروني",
+      username:"اسم المستخدم",
       password:"كلمة المرور", storyTitle:"عنوان القصة",
       storyBody:"اكتب قصتك هنا..."
     },
@@ -735,8 +722,8 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       sendStory:"Отправить на проверку",
       footerText:"ЧЕЛОВЕЧЕСКИЙ АРХИВ ©️ 2026",
       footer:"О UNKNOWN ↗️",
-      displayName:"Отображаемое имя",
-      email:"Электронная почта", password:"Пароль",
+      username:"Имя пользователя",
+      password:"Пароль",
       storyTitle:"Название истории",
       storyBody:"Напишите свою историю..."
     }
