@@ -283,7 +283,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
         options: {
           data: { display_name: displayName },
           captchaToken: token,
-          emailRedirectTo: `${window.location.origin}${window.location.pathname}`
+          emailRedirectTo: 'https://akaza1213428-gif.github.io/unknown/'
         }
       });
       if (error) throw error;
