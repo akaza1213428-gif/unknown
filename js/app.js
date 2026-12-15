@@ -401,6 +401,209 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   const archive = document.getElementById("unknown-archive-view");
   const modal = document.getElementById("unknown-story-modal");
   const postsBox = document.getElementById("unknown-posts-list");
+
+  // ===== OWNER + PARTNER STORY MODERATION =====
+  const reviewButton = document.getElementById("unknown-review-toggle");
+  const reviewPanel = document.createElement("section");
+  reviewPanel.className = "unknown-posts-area";
+  reviewPanel.hidden = true;
+  reviewPanel.style.padding = "20px";
+
+  const reviewHeading = document.createElement("h3");
+  const reviewList = document.createElement("div");
+  reviewList.className = "unknown-posts-list";
+  reviewPanel.append(reviewHeading, reviewList);
+
+  const archiveHeader = archive.querySelector(".unknown-archive-header");
+  if (archiveHeader && reviewButton) {
+    archiveHeader.insertAdjacentElement("afterend", reviewPanel);
+  }
+
+  function reviewText(key) {
+    const lang = currentLang();
+    const labels = {
+      ar: {
+        button: "مراجعة القصص المعلّقة",
+        heading: "القصص المعلّقة",
+        loading: "جارٍ تحميل القصص المعلّقة...",
+        empty: "لا توجد قصص معلّقة.",
+        approve: "قبول",
+        reject: "رفض",
+        anonymous: "نشر مجهول",
+        member: "قصة من عضو",
+        error: "تعذر تحميل القصص أو تحديثها.",
+        approved: "تم قبول القصة ونشرها.",
+        rejected: "تم رفض القصة."
+      },
+      en: {
+        button: "Review pending stories",
+        heading: "Pending stories",
+        loading: "Loading pending stories...",
+        empty: "No pending stories.",
+        approve: "Approve",
+        reject: "Reject",
+        anonymous: "Anonymous",
+        member: "Member submission",
+        error: "Could not load or update stories.",
+        approved: "Story approved and published.",
+        rejected: "Story rejected."
+      },
+      ru: {
+        button: "Проверить ожидающие истории",
+        heading: "Истории на проверке",
+        loading: "Загрузка историй...",
+        empty: "Нет историй на проверке.",
+        approve: "Одобрить",
+        reject: "Отклонить",
+        anonymous: "Анонимно",
+        member: "История участника",
+        error: "Не удалось загрузить или обновить истории.",
+        approved: "История одобрена и опубликована.",
+        rejected: "История отклонена."
+      }
+    };
+    return (labels[lang] || labels.en)[key];
+  }
+
+  async function refreshModeratorAccess() {
+    if (!reviewButton) return;
+
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    if (!sessionData.session) {
+      reviewButton.hidden = true;
+      reviewPanel.hidden = true;
+      return;
+    }
+
+    const { data: profile, error } = await supabaseClient
+      .from("profiles")
+      .select("role")
+      .eq("id", sessionData.session.user.id)
+      .maybeSingle();
+
+    const allowed = !error && profile &&
+      ["admin", "partner"].includes(profile.role);
+
+    reviewButton.hidden = !allowed;
+    reviewButton.textContent = reviewText("button");
+
+    if (!allowed) reviewPanel.hidden = true;
+  }
+
+  async function loadPendingStories() {
+    reviewList.replaceChildren();
+
+    const loading = document.createElement("p");
+    loading.textContent = reviewText("loading");
+    reviewList.appendChild(loading);
+    reviewHeading.textContent = reviewText("heading");
+
+    const { data, error } = await supabaseClient
+      .from("posts")
+      .select("id,title,body,language,is_anonymous,created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: true });
+
+    reviewList.replaceChildren();
+
+    if (error) {
+      const p = document.createElement("p");
+      p.textContent = reviewText("error");
+      reviewList.appendChild(p);
+      console.error("Pending stories load failed:", error.message);
+      return;
+    }
+
+    if (!data || !data.length) {
+      const p = document.createElement("p");
+      p.textContent = reviewText("empty");
+      reviewList.appendChild(p);
+      return;
+    }
+
+    data.forEach(post => {
+      const article = document.createElement("article");
+      article.className = "unknown-post-card";
+
+      const title = document.createElement("h3");
+      title.textContent = post.title || "";
+
+      const body = document.createElement("p");
+      body.textContent = post.body || "";
+
+      const meta = document.createElement("div");
+      meta.className = "unknown-post-meta";
+      meta.textContent = post.is_anonymous
+        ? reviewText("anonymous")
+        : reviewText("member");
+
+      const actions = document.createElement("div");
+      actions.style.display = "flex";
+      actions.style.gap = "10px";
+      actions.style.flexWrap = "wrap";
+
+      const approve = document.createElement("button");
+      approve.type = "button";
+      approve.className = "unknown-add-button";
+      approve.textContent = reviewText("approve");
+
+      const reject = document.createElement("button");
+      reject.type = "button";
+      reject.className = "unknown-close";
+      reject.textContent = reviewText("reject");
+
+      async function moderate(status, button) {
+        approve.disabled = true;
+        reject.disabled = true;
+
+        try {
+          const { data: updated, error: updateError } = await supabaseClient
+            .from("posts")
+            .update({ status })
+            .eq("id", post.id)
+            .eq("status", "pending")
+            .select("id");
+
+          if (updateError) throw updateError;
+          if (!updated || !updated.length) {
+            throw new Error("Story was not updated.");
+          }
+
+          await loadPendingStories();
+          if (status === "approved") await loadPosts();
+          console.info(status === "approved"
+            ? reviewText("approved")
+            : reviewText("rejected"));
+        } catch (err) {
+          console.error("Story moderation failed:", err.message);
+          const p = document.createElement("p");
+          p.textContent = reviewText("error");
+          article.appendChild(p);
+          approve.disabled = false;
+          reject.disabled = false;
+        }
+      }
+
+      approve.addEventListener("click", () => moderate("approved", approve));
+      reject.addEventListener("click", () => moderate("rejected", reject));
+
+      actions.append(approve, reject);
+      article.append(title, body, meta, actions);
+      reviewList.appendChild(article);
+    });
+  }
+
+  if (reviewButton) {
+    reviewButton.addEventListener("click", async () => {
+      reviewPanel.hidden = !reviewPanel.hidden;
+      if (!reviewPanel.hidden) await loadPendingStories();
+    });
+  }
+
+  supabaseClient.auth.onAuthStateChange(() => refreshModeratorAccess());
+  refreshModeratorAccess();
+  // ===== END MODERATION =====
+
   const form = document.getElementById("unknown-story-form");
   const message = document.getElementById("unknown-story-message");
   const langSelect = document.getElementById("language");
