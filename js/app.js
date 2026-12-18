@@ -238,6 +238,17 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
 
   const say = value => { message.textContent = value; };
 
+  const authMessages = {
+    en: { created: "Account created. Complete a new CAPTCHA, then log in using the same username and password." },
+    ar: { created: "تم إنشاء الحساب. أكمل اختبار التحقق مرة أخرى، ثم سجّل الدخول بنفس اسم المستخدم وكلمة المرور." },
+    ru: { created: "Аккаунт создан. Пройдите CAPTCHA ещё раз، затем войдите с тем же именем пользователя и паролем." }
+  };
+
+  const authMessage = key => {
+    const lang = document.documentElement.lang || "en";
+    return (authMessages[lang] || authMessages.en)[key];
+  };
+
   function resetCaptcha() {
     captchaToken = "";
     if (window.hcaptcha) window.hcaptcha.reset();
@@ -305,7 +316,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
 
         await refreshAuth();
       } else if (data && data.created && data.needsLogin) {
-        say("Account created. Complete a new CAPTCHA, then log in.");
+        say(authMessage("created"));
       } else {
         throw new Error((data && data.error) || "Authentication failed. Please try again.");
       }
