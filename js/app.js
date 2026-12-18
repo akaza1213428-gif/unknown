@@ -254,7 +254,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   };
 
   const authMessage = key => {
-    const lang = document.documentElement.lang || "en";
+    const lang = localStorage.getItem("unknown-language") || document.documentElement.lang || "en";
     return (authMessages[lang] || authMessages.en)[key];
   };
 
