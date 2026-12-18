@@ -239,9 +239,18 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   const say = value => { message.textContent = value; };
 
   const authMessages = {
-    en: { created: "Account created. Complete a new CAPTCHA, then log in using the same username and password." },
-    ar: { created: "تم إنشاء الحساب. أكمل اختبار CAPTCHA مرة أخرى، ثم سجّل الدخول بنفس اسم المستخدم وكلمة المرور." },
-    ru: { created: "Аккаунт создан. Пройдите проверку CAPTCHA ещё раз, затем войдите с тем же именем пользователя и паролем." }
+    en: {
+      signedIn: "You are signed in.",
+      signupSignedIn: "Account created. You are signed in.",
+      created: "Account created. Complete a new CAPTCHA, then log in using the same username and password." },
+    ar: {
+      signedIn: "تم تسجيل الدخول.",
+      signupSignedIn: "تم إنشاء الحساب وتسجيل الدخول بنجاح.",
+      created: "تم إنشاء الحساب. أكمل اختبار CAPTCHA مرة أخرى، ثم سجّل الدخول بنفس اسم المستخدم وكلمة المرور." },
+    ru: {
+      signedIn: "Вы вошли в аккаунт.",
+      signupSignedIn: "Аккаунт создан, вход выполнен успешно.",
+      created: "Аккаунт создан. Пройдите проверку CAPTCHA ещё раз, затем войдите с тем же именем пользователя и паролем." }
   };
 
   const authMessage = key => {
@@ -269,7 +278,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     logout.hidden = !loggedIn;
     captchaBox.hidden = loggedIn;
 
-    if (loggedIn) say("You are signed in.");
+    if (loggedIn) say(authMessage("signedIn"));
   }
 
   async function authenticate(action) {
@@ -311,8 +320,8 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
         if (sessionError) throw sessionError;
 
         say(action === "signup"
-          ? "Account created. You are signed in."
-          : "Signed in successfully.");
+          ? authMessage("signupSignedIn")
+          : authMessage("signedIn"));
 
         await refreshAuth();
       } else if (data && data.created && data.needsLogin) {
