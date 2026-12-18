@@ -240,8 +240,8 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
 
   const authMessages = {
     en: { created: "Account created. Complete a new CAPTCHA, then log in using the same username and password." },
-    ar: { created: "تم إنشاء الحساب. أكمل اختبار التحقق مرة أخرى، ثم سجّل الدخول بنفس اسم المستخدم وكلمة المرور." },
-    ru: { created: "Аккаунт создан. Пройдите CAPTCHA ещё раз، затем войдите с тем же именем пользователя и паролем." }
+    ar: { created: "تم إنشاء الحساب. أكمل اختبار CAPTCHA مرة أخرى، ثم سجّل الدخول بنفس اسم المستخدم وكلمة المرور." },
+    ru: { created: "Аккаунт создан. Пройдите проверку CAPTCHA ещё раз, затем войдите с тем же именем пользователя и паролем." }
   };
 
   const authMessage = key => {
