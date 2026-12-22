@@ -687,6 +687,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     data.forEach(post => {
       const article = document.createElement("article");
       article.className = "unknown-post-card";
+      article.dataset.postId = post.id;
       const title = document.createElement("h3");
       title.textContent = post.title || "";
       const body = document.createElement("p");
@@ -698,7 +699,133 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       );
       article.append(title, body, meta);
       postsBox.appendChild(article);
+      renderPostComments(post, article);
     });
+  }
+
+  const commentWords = {
+    ar: { comments:"التعليقات", placeholder:"اكتب تعليقك...", send:"إرسال", delete:"حذف", login:"سجّل الدخول للتعليق", failed:"تعذر تحميل التعليقات أو إرسالها." },
+    en: { comments:"Comments", placeholder:"Write a comment...", send:"Send", delete:"Delete", login:"Log in to comment", failed:"Could not load or send comments." },
+    ru: { comments:"Комментарии", placeholder:"Напишите комментарий...", send:"Отправить", delete:"Удалить", login:"Войдите, чтобы комментировать", failed:"Не удалось загрузить или отправить комментарий." }
+  };
+  const commentText = key => (commentWords[currentLang()] || commentWords.en)[key];
+
+  async function getModerator() {
+    const { data } = await supabaseClient.auth.getSession();
+    if (!data.session) return null;
+    const { data: profile, error } = await supabaseClient
+      .from("profiles").select("role")
+      .eq("id", data.session.user.id).maybeSingle();
+    return !error && profile && ["admin", "partner"].includes(profile.role)
+      ? data.session.user : null;
+  }
+
+  async function renderPostComments(post, article) {
+    const area = document.createElement("section");
+    area.className = "unknown-comments";
+    const heading = document.createElement("h4");
+    heading.textContent = commentText("comments");
+    const list = document.createElement("div");
+    list.className = "unknown-comments-list";
+    const form = document.createElement("form");
+    form.className = "unknown-comment-form";
+    const input = document.createElement("textarea");
+    input.maxLength = 3000;
+    input.required = true;
+    input.placeholder = commentText("placeholder");
+    const send = document.createElement("button");
+    send.type = "submit";
+    send.textContent = commentText("send");
+    form.append(input, send);
+    area.append(heading, list, form);
+    article.appendChild(area);
+
+    const moderator = await getModerator();
+    if (moderator) {
+      const removePost = document.createElement("button");
+      removePost.type = "button";
+      removePost.className = "unknown-delete-button";
+      removePost.textContent = commentText("delete");
+      removePost.addEventListener("click", async () => {
+        if (!confirm(commentText("delete") + "?")) return;
+        const { error } = await supabaseClient.from("posts").delete().eq("id", post.id);
+        if (error) {
+          console.error("Post deletion failed:", error);
+          alert(commentText("failed"));
+          return;
+        }
+        article.remove();
+      });
+      article.appendChild(removePost);
+    }
+
+    async function loadComments() {
+      list.replaceChildren();
+      const { data, error } = await supabaseClient
+        .from("comments")
+        .select("id,body,created_at")
+        .eq("post_id", post.id)
+        .eq("status", "approved")
+        .order("created_at", { ascending: true });
+      if (error) {
+        console.error("Comments load failed:", error);
+        list.textContent = commentText("failed");
+        return;
+      }
+      for (const item of (data || [])) {
+        const row = document.createElement("div");
+        row.className = "unknown-comment";
+        const content = document.createElement("p");
+        content.textContent = item.body;
+        row.appendChild(content);
+        if (moderator) {
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "unknown-delete-button";
+          remove.textContent = commentText("delete");
+          remove.addEventListener("click", async () => {
+            const { error: deleteError } = await supabaseClient
+              .from("comments").delete().eq("id", item.id);
+            if (deleteError) {
+              console.error("Comment deletion failed:", deleteError);
+              alert(commentText("failed"));
+              return;
+            }
+            row.remove();
+          });
+          row.appendChild(remove);
+        }
+        list.appendChild(row);
+      }
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const body = input.value.trim();
+      if (!body) return;
+      const { data } = await supabaseClient.auth.getSession();
+      if (!data.session) {
+        alert(commentText("login"));
+        return;
+      }
+      send.disabled = true;
+      const { error } = await supabaseClient.from("comments").insert({
+        post_id: post.id,
+        author_id: data.session.user.id,
+        body,
+        status: "approved"
+      });
+      send.disabled = false;
+      if (error) {
+        console.error("Comment insert failed:", error);
+        alert(commentText("failed"));
+        return;
+      }
+      input.value = "";
+      await loadComments();
+    });
+
+    await loadComments();
   }
 
   document.getElementById("unknown-add-story").addEventListener("click", async () => {
