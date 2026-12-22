@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="css/style.css?v=20261222c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body>*{display:none!important}#maintenance{display:flex!important;min-height:100vh;align-items:center;justify-content:center;text-align:center;background:#080808;color:#eee;font-family:Arial,sans-serif;padding:25px;box-sizing:border-box}#maintenance div{max-width:600px}#maintenance h1{font-size:42px;letter-spacing:5px}#maintenance p{color:#aaa;line-height:2}</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{let l=(localStorage.getItem('unknown-language')||navigator.language||'en').slice(0,2),t={ar:['الموقع تحت الصيانة','نعمل على تحسين UNKNOWN. سنعود قريبًا.','شكرًا لصبركم.'],en:['WE’LL BE BACK SOON','UNKNOWN is undergoing maintenance. We’ll be back shortly.','Thank you for your patience.'],ru:['СКОРО ВЕРНЁМСЯ','Сайт UNKNOWN временно находится на обслуживании. Скоро мы вернёмся.','Спасибо за терпение.']},c=t[l]||t.en,d=document.createElement('main');d.id='maintenance';d.dir=l==='ar'?'rtl':'ltr';d.innerHTML='<div><h1>UNKNOWN.</h1><h2></h2><p></p><p></p></div>';d.querySelector('h2').textContent=c[0];d.querySelectorAll('p')[0].textContent=c[1];d.querySelectorAll('p')[1].textContent=c[2];document.body.append(d)});</script>
 </head>
 <body>
 
