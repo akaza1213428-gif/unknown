@@ -744,8 +744,13 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     if (moderator) {
       const removePost = document.createElement("button");
       removePost.type = "button";
-      removePost.className = "unknown-delete-button";
-      removePost.textContent = commentText("delete");
+      removePost.className = "unknown-delete-story-button";
+      const deleteStoryLabels = {
+        ar: "حذف القصة",
+        en: "Delete story",
+        ru: "Удалить историю"
+      };
+      removePost.textContent = deleteStoryLabels[currentLang()] || deleteStoryLabels.en;
       removePost.addEventListener("click", async () => {
         if (!confirm(commentText("delete") + "?")) return;
         const { error } = await supabaseClient.from("posts").delete().eq("id", post.id);
@@ -756,7 +761,7 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
         }
         article.remove();
       });
-      article.appendChild(removePost);
+      article.insertBefore(removePost, area);
     }
 
     async function loadComments() {

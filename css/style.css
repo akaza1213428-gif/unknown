@@ -484,3 +484,17 @@ html[dir="rtl"] .unknown-archive-card { text-align: right; align-items: flex-sta
 .unknown-comment-form textarea{flex:1;min-width:180px;min-height:48px;padding:10px;background:#080808;color:#fff;border:1px solid #444;font:inherit}
 .unknown-comment-form button,.unknown-delete-button{padding:9px 13px;background:#eee;color:#111;border:0;cursor:pointer;font:inherit;font-size:12px}
 .unknown-delete-button{margin-top:8px}
+
+/* Dedicated story deletion button */
+.unknown-delete-story-button {
+  display: block;
+  margin: 14px 0;
+  padding: 11px 16px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
