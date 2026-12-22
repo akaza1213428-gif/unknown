@@ -30,7 +30,7 @@
       cancel: "Cancel", textTitle: "Edit text and appearance", textHint: "Choose a text item to edit it.",
       text: "Text", color: "Text color", size: "Font size", reset: "Reset appearance", save: "Save changes",
       textSaved: "Changes saved", error: "Save failed", midnight: "Midnight", evergreen: "Evergreen",
-      crimson: "Crimson", ocean: "Ocean", ivory: "Ivory", amethyst: "Amethyst", graphite: "Graphite", solar: "Solar Gold"
+      crimson: "Crimson", ocean: "Ocean", ivory: "Ivory", amethyst: "Amethyst", graphite: "Graphite", solar: "Solar Gold", eidfitr: "Eid al-Fitr", eidadha: "Eid al-Adha", ramadan: "Ramadan", christmas: "Christmas", halloween: "Halloween", october: "6 October"
     },
     ar: {
       edit: "تعديل الموقع", stop: "إنهاء التعديل", themes: "الثيمات", title: "اختار شكل الموقع",
@@ -39,7 +39,7 @@
       cancel: "إلغاء", textTitle: "تعديل النص والشكل", textHint: "اختار أي نص في الصفحة لتعديله.",
       text: "النص", color: "لون النص", size: "حجم الخط", reset: "إرجاع الشكل الأصلي", save: "حفظ التغييرات",
       textSaved: "تم حفظ التغييرات", error: "فشل الحفظ", midnight: "منتصف الليل", evergreen: "الأخضر الشتوي",
-      crimson: "القرمزي", ocean: "المحيط", ivory: "العاجي", amethyst: "الجمشت", graphite: "الجرافيت", solar: "الذهبي"
+      crimson: "القرمزي", ocean: "المحيط", ivory: "العاجي", amethyst: "الجمشت", graphite: "الجرافيت", solar: "الذهبي", eidfitr: "عيد الفطر", eidadha: "عيد الأضحى", ramadan: "رمضان", christmas: "كريسماس", halloween: "هالوين", october: "6 أكتوبر"
     },
     ru: {
       edit: "Редактировать сайт", stop: "Завершить редактирование", themes: "Темы", title: "Выберите тему сайта",
@@ -48,7 +48,7 @@
       cancel: "Отмена", textTitle: "Изменить текст и оформление", textHint: "Выберите текст на странице.",
       text: "Текст", color: "Цвет текста", size: "Размер шрифта", reset: "Сбросить оформление", save: "Сохранить изменения",
       textSaved: "Изменения сохранены", error: "Не удалось сохранить", midnight: "Полночь", evergreen: "Хвойная",
-      crimson: "Бордовая", ocean: "Океан", ivory: "Слоновая кость", amethyst: "Аметист", graphite: "Графит", solar: "Золото"
+      crimson: "Бордовая", ocean: "Океан", ivory: "Слоновая кость", amethyst: "Аметист", graphite: "Графит", solar: "Золото", eidfitr: "Ид аль-Фитр", eidadha: "Ид аль-Адха", ramadan: "Рамадан", christmas: "Рождество", halloween: "Хэллоуин", october: "6 октября"
     }
   };
   const words = () => labels[currentLang()] || labels.en;
@@ -62,7 +62,13 @@
     { id: "ivory", colors: { bg: "#F1EBDD", surface: "#FFF9EE", surface2: "#E8DDCA", text: "#29231D", muted: "#76695B", accent: "#8D4336", accentText: "#FFFFFF", border: "#D0BEA5", glow: "#D6B18A" } },
     { id: "amethyst", colors: { bg: "#120D20", surface: "#211832", surface2: "#2D2045", text: "#F4EEFF", muted: "#B8AACD", accent: "#C4A5FF", accentText: "#1D1131", border: "#47345F", glow: "#6D4BA1" } },
     { id: "graphite", colors: { bg: "#171A1E", surface: "#232A30", surface2: "#2C353D", text: "#F0F3F5", muted: "#AAB4BC", accent: "#A9C6D8", accentText: "#101A20", border: "#46535D", glow: "#4D6A7C" } },
-    { id: "solar", colors: { bg: "#141109", surface: "#242012", surface2: "#332C18", text: "#FFF8E6", muted: "#C8BA93", accent: "#F2C75C", accentText: "#241A05", border: "#66552D", glow: "#80621E" } }
+    { id: "solar", colors: { bg: "#141109", surface: "#242012", surface2: "#332C18", text: "#FFF8E6", muted: "#C8BA93", accent: "#F2C75C", accentText: "#241A05", border: "#66552D", glow: "#80621E" } },
+    { id: "eidfitr", colors: { bg: "#FFF7E8", surface: "#FFFFFF", surface2: "#FBE8C7", text: "#49351F", muted: "#8B7458", accent: "#D99B35", accentText: "#271A0A", border: "#EAD4AE", glow: "#F2C66D" } },
+    { id: "eidadha", colors: { bg: "#F0F6EC", surface: "#FFFFFF", surface2: "#DFEBDD", text: "#203B2B", muted: "#6C846F", accent: "#B58A3A", accentText: "#172719", border: "#C8DCC6", glow: "#6C9A72" } },
+    { id: "ramadan", colors: { bg: "#09152C", surface: "#122443", surface2: "#1A3154", text: "#FFF5D9", muted: "#C2B58F", accent: "#E7BD61", accentText: "#241A08", border: "#405477", glow: "#B68A38" } },
+    { id: "christmas", colors: { bg: "#071710", surface: "#10291D", surface2: "#193A29", text: "#F7F5E9", muted: "#B8C9B8", accent: "#D6B45D", accentText: "#1A1609", border: "#355A42", glow: "#A52D36" } },
+    { id: "halloween", colors: { bg: "#160D20", surface: "#281633", surface2: "#392047", text: "#FFF1DF", muted: "#C2A9C8", accent: "#FF8A32", accentText: "#241006", border: "#5C3569", glow: "#9D4BC0" } },
+    { id: "october", colors: { bg: "#101B18", surface: "#1B2B26", surface2: "#273A33", text: "#F5F2E8", muted: "#B7C2B8", accent: "#D5B34D", accentText: "#1A1A10", border: "#42584C", glow: "#9B3434" } }
   ];
 
   let moderator = null;
@@ -121,6 +127,54 @@
   `;
   document.head.appendChild(themeStyle);
 
+
+  let festivalRunner = null;
+  let festivalMouseHandler = null;
+  function clearFestivalDecor() {
+    if (festivalMouseHandler) document.removeEventListener("mousemove", festivalMouseHandler);
+    festivalMouseHandler = null;
+    document.getElementById("unknown-festival-runner")?.remove();
+    document.getElementById("unknown-date-tray")?.remove();
+    document.getElementById("unknown-date-toast")?.remove();
+    festivalRunner = null;
+  }
+  function applyFestivalDecor(themeId) {
+    clearFestivalDecor();
+    const art = {
+      eidfitr: '<svg viewBox="0 0 100 80"><path d="M50 5 58 25 80 28 64 44 68 67 50 55 32 67 36 44 20 28 42 25Z" fill="#E8B64D" stroke="#9C6B20" stroke-width="3"/><circle cx="50" cy="39" r="12" fill="#FFF4D2"/><path d="M45 39h10M50 34v10" stroke="#B17B27" stroke-width="2.5"/></svg>',
+      eidadha: '<svg viewBox="0 0 110 85"><path d="M27 33Q9 5 27 13Q40 17 40 34M70 34Q78 7 94 16Q99 31 78 40" fill="#FFF" stroke="#6F8D70" stroke-width="3"/><ellipse cx="55" cy="48" rx="32" ry="26" fill="#FFF" stroke="#6F8D70" stroke-width="3"/><circle cx="44" cy="45" r="3.5" fill="#263D2B"/><circle cx="66" cy="45" r="3.5" fill="#263D2B"/><path d="M49 56q6 7 12 0M34 68v10m42-10v10" fill="none" stroke="#263D2B" stroke-width="3.5" stroke-linecap="round"/></svg>',
+      ramadan: '<svg viewBox="0 0 75 95"><path d="M38 3 47 19H29Z" fill="#E7BD61"/><rect x="21" y="20" width="34" height="52" rx="6" fill="#E7BD61" stroke="#8B682B" stroke-width="3"/><rect x="28" y="28" width="20" height="36" fill="#FFF1BD"/><path d="M38 32v27M29 45h18M16 75h44M24 83h28" stroke="#D39A39" stroke-width="3.5" stroke-linecap="round"/></svg>',
+      halloween: '<svg viewBox="0 0 100 75"><path d="M7 35Q18 4 40 27Q50 3 60 27Q83 4 94 35L75 32 79 53 59 42 50 64 41 42 21 53 25 32Z" fill="#8D55B5" stroke="#4B2864" stroke-width="3"/><circle cx="42" cy="35" r="3.5" fill="#FFB24D"/><circle cx="59" cy="35" r="3.5" fill="#FFB24D"/></svg>',
+      october: '<svg viewBox="0 0 100 70"><rect x="7" y="10" width="86" height="50" rx="5" fill="#FFF" stroke="#AAA" stroke-width="2"/><path d="M8 11h84v16H8z" fill="#CE3434"/><path d="M8 44h84v15H8z" fill="#171717"/><circle cx="50" cy="35" r="9" fill="#D6B34D"/><path d="M50 27v16M42 35h16" stroke="#FFF" stroke-width="2"/></svg>'
+    };
+    if (art[themeId]) {
+      const runner=document.createElement("div");
+      runner.id="unknown-festival-runner"; runner.innerHTML=art[themeId];
+      runner.style.cssText="position:fixed;left:0;top:0;width:52px;height:52px;z-index:200005;pointer-events:none;filter:drop-shadow(0 4px 5px #0005);transition:transform .22s cubic-bezier(.2,.8,.2,1)";
+      runner.querySelector("svg").style.cssText="width:100%;height:100%";
+      document.body.appendChild(runner); festivalRunner=runner;
+      festivalMouseHandler=event=>{
+        if(!festivalRunner)return;
+        const x=Math.min(window.innerWidth-58,event.clientX+24), y=Math.min(window.innerHeight-58,event.clientY+24);
+        festivalRunner.style.transform=`translate3d(${Math.max(4,x)}px,${Math.max(4,y)}px,0) rotate(${Math.sin(Date.now()/110)*8}deg)`;
+      };
+      document.addEventListener("mousemove",festivalMouseHandler,{passive:true});
+    }
+    if(themeId==="ramadan"){
+      const tray=document.createElement("button"); tray.id="unknown-date-tray"; tray.type="button"; tray.textContent="🌙  🥣  طبق التمر";
+      tray.setAttribute("aria-label","اضغط لأخذ تمرة");
+      tray.style.cssText="position:fixed;right:18px;top:95px;z-index:200008;border:1px solid #E7BD61;border-radius:28px;padding:12px 17px;background:#122443;color:#FFF2CF;font:700 14px Arial;box-shadow:0 8px 28px #0005;cursor:pointer";
+      const toast=document.createElement("div"); toast.id="unknown-date-toast";
+      toast.style.cssText="position:fixed;right:20px;top:155px;z-index:200009;color:#FFF2CF;background:#122443;border:1px solid #E7BD61;border-radius:20px;padding:10px 14px;display:none;font:14px Arial";
+      document.body.append(tray,toast); let eaten=0;
+      tray.addEventListener("click",()=>{
+        eaten++; toast.textContent="بالهنا! أخدت تمرة 🌴"; toast.style.display="block";
+        tray.textContent=eaten>=3?"🌙 خلص التمر":`🌙 🥣 تمر × ${3-eaten}`;
+        if(eaten>=3)tray.disabled=true;
+      });
+    }
+  }
+
   function applyTheme(theme) {
     if (!theme) return;
     const root = document.documentElement;
@@ -130,6 +184,7 @@
     document.body.dataset.unknownTheme = theme.id;
     activeThemeId = theme.id;
     renderThemeChoices();
+    applyFestivalDecor(theme.id);
   }
 
   function themeFromRows(rows) {
