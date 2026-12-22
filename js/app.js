@@ -1212,3 +1212,60 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   place(targetX, targetY);
   setTimeout(speak, 1800);
 })();
+
+
+/* UNKNOWN cartoon Santa mouse follower */
+(() => {
+  if (document.getElementById("unknown-santa")) return;
+
+  const santa = document.createElement("button");
+  santa.id = "unknown-santa";
+  santa.type = "button";
+  santa.setAttribute("aria-label", "Christmas Santa");
+
+  const img = document.createElement("img");
+  img.src = new URL("assets/santa-running.gif", document.baseURI).href;
+  img.alt = "";
+  santa.appendChild(img);
+
+  const bubble = document.createElement("div");
+  bubble.id = "unknown-santa-bubble";
+  document.body.append(santa, bubble);
+
+  let x = innerWidth - 100, y = innerHeight - 130;
+  let tx = x, ty = y;
+  let hide;
+
+  const messages = {
+    ar: ["هو هو هو! 🎄", "الحقني لو تقدر!"],
+    en: ["Ho ho ho! Merry Christmas!", "Catch me!"],
+    ru: ["Хо-хо-хо! С Рождеством!", "Догони меня!"]
+  };
+
+  function say() {
+    const lang = (localStorage.getItem("unknown-language") || document.documentElement.lang || "en").slice(0,2);
+    const list = messages[lang] || messages.en;
+    bubble.textContent = list[Math.floor(Math.random() * list.length)];
+    bubble.classList.add("visible");
+    clearTimeout(hide);
+    hide = setTimeout(() => bubble.classList.remove("visible"), 2200);
+  }
+
+  function animate() {
+    x += (tx - x) * 0.09;
+    y += (ty - y) * 0.09;
+    santa.style.transform = `translate(${x}px,${y}px)`;
+    bubble.style.left = Math.max(8, x - 120) + "px";
+    bubble.style.top = Math.max(8, y - 45) + "px";
+    requestAnimationFrame(animate);
+  }
+
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    tx = Math.max(5, Math.min(innerWidth - 65, e.clientX - 55));
+    ty = Math.max(5, Math.min(innerHeight - 75, e.clientY - 35));
+  }, {passive:true});
+
+  santa.addEventListener("click", say);
+  animate();
+})();
