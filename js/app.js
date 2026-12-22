@@ -1137,135 +1137,50 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
 })();
 
 
-/* UNKNOWN interactive Christmas Santa */
+
+/* UNKNOWN cartoon Santa follower */
 (() => {
   if (document.getElementById("unknown-santa")) return;
-
-  const santa = document.createElement("button");
-  santa.id = "unknown-santa";
-  santa.type = "button";
-  santa.textContent = "🎅";
-  santa.setAttribute("aria-label", "Christmas Santa");
-  santa.title = "Ho ho ho!";
-
-  const bubble = document.createElement("div");
-  bubble.id = "unknown-santa-bubble";
-  bubble.setAttribute("role", "status");
-
-  document.body.append(santa, bubble);
-
-  const greetings = {
-    en: ["Ho ho ho! Merry Christmas! 🎄", "A little magic for your day! ✨", "Keep spreading kindness! ❤️", "Have a wonderful day! 🎁"],
-    ar: ["هو هو هو! عيد ميلاد مجيد! 🎄", "شوية سحر ليومك! ✨", "انشر البهجة والمحبة! ❤️", "أتمنى لك يومًا رائعًا! 🎁"],
-    ru: ["Хо-хо-хо! С Рождеством! 🎄", "Немного волшебства для тебя! ✨", "Дарите добро! ❤️", "Прекрасного тебе дня! 🎁"]
-  };
-
-  let greetingIndex = 0;
-  let hideTimer;
-  let targetX = Math.max(12, window.innerWidth - 90);
-  let targetY = Math.round(window.innerHeight * .72);
-  let moving = false;
-
-  function language() {
-    const lang = localStorage.getItem("unknown-language") || document.documentElement.lang || "en";
-    return greetings[lang] ? lang : "en";
-  }
-
-  function place(x, y) {
-    const maxX = Math.max(8, window.innerWidth - 68);
-    const maxY = Math.max(8, window.innerHeight - 70);
-    targetX = Math.max(8, Math.min(maxX, x));
-    targetY = Math.max(8, Math.min(maxY, y));
-    santa.style.left = targetX + "px";
-    santa.style.top = targetY + "px";
-    bubble.style.left = Math.max(8, Math.min(window.innerWidth - 220, targetX - 145)) + "px";
-    bubble.style.top = Math.max(8, targetY - 48) + "px";
-  }
-
-  function speak() {
-    const list = greetings[language()];
-    bubble.textContent = list[greetingIndex % list.length];
-    greetingIndex++;
-    bubble.classList.add("visible");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => bubble.classList.remove("visible"), 3000);
-    santa.classList.remove("jumping");
-    void santa.offsetWidth;
-    santa.classList.add("jumping");
-  }
-
-  let lastMove = 0;
-  document.addEventListener("pointermove", event => {
-    if (event.pointerType === "touch") return;
-    const now = Date.now();
-    if (now - lastMove < 100) return;
-    lastMove = now;
-    place(event.clientX + 24, event.clientY + 18);
-  }, { passive: true });
-
-  santa.addEventListener("click", speak);
-  santa.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") speak();
-  });
-
-  window.addEventListener("resize", () => place(targetX, targetY));
-  place(targetX, targetY);
-  setTimeout(speak, 1800);
-})();
-
-
-/* UNKNOWN cartoon Santa mouse follower */
-(() => {
-  if (document.getElementById("unknown-santa")) return;
-
   const santa = document.createElement("button");
   santa.id = "unknown-santa";
   santa.type = "button";
   santa.setAttribute("aria-label", "Christmas Santa");
-
   const img = document.createElement("img");
   img.src = new URL("assets/santa-running.gif", document.baseURI).href;
   img.alt = "";
   santa.appendChild(img);
-
   const bubble = document.createElement("div");
   bubble.id = "unknown-santa-bubble";
   document.body.append(santa, bubble);
 
-  let x = innerWidth - 100, y = innerHeight - 130;
-  let tx = x, ty = y;
-  let hide;
-
-  const messages = {
-    ar: ["هو هو هو! 🎄", "الحقني لو تقدر!"],
+  let x = innerWidth - 90, y = innerHeight - 110;
+  let tx = x, ty = y, timer;
+  const words = {
+    ar: ["هو هو هو! عيد ميلاد سعيد!", "الحقني لو تقدر!"],
     en: ["Ho ho ho! Merry Christmas!", "Catch me!"],
     ru: ["Хо-хо-хо! С Рождеством!", "Догони меня!"]
   };
-
   function say() {
-    const lang = (localStorage.getItem("unknown-language") || document.documentElement.lang || "en").slice(0,2);
-    const list = messages[lang] || messages.en;
-    bubble.textContent = list[Math.floor(Math.random() * list.length)];
+    const lang = (document.documentElement.lang || "en").slice(0,2);
+    const a = words[lang] || words.en;
+    bubble.textContent = a[Math.floor(Math.random()*a.length)];
     bubble.classList.add("visible");
-    clearTimeout(hide);
-    hide = setTimeout(() => bubble.classList.remove("visible"), 2200);
+    clearTimeout(timer);
+    timer = setTimeout(() => bubble.classList.remove("visible"), 2300);
   }
-
-  function animate() {
-    x += (tx - x) * 0.09;
-    y += (ty - y) * 0.09;
-    santa.style.transform = `translate(${x}px,${y}px)`;
-    bubble.style.left = Math.max(8, x - 120) + "px";
-    bubble.style.top = Math.max(8, y - 45) + "px";
-    requestAnimationFrame(animate);
+  function move() {
+    x += (tx-x)*.10;
+    y += (ty-y)*.10;
+    santa.style.transform = `translate3d(${x}px,${y}px,0)`;
+    bubble.style.left = Math.max(8,x-120)+"px";
+    bubble.style.top = Math.max(8,y-42)+"px";
+    requestAnimationFrame(move);
   }
-
   document.addEventListener("pointermove", e => {
-    if (e.pointerType === "touch") return;
-    tx = Math.max(5, Math.min(innerWidth - 65, e.clientX - 55));
-    ty = Math.max(5, Math.min(innerHeight - 75, e.clientY - 35));
-  }, {passive:true});
-
-  santa.addEventListener("click", say);
-  animate();
+    if(e.pointerType==="touch") return;
+    tx=Math.max(5,Math.min(innerWidth-65,e.clientX-55));
+    ty=Math.max(5,Math.min(innerHeight-75,e.clientY-35));
+  },{passive:true});
+  santa.addEventListener("click",say);
+  move();
 })();
