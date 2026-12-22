@@ -655,7 +655,21 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   if (langSelect) langSelect.addEventListener("change", () => setTimeout(applyExtraLanguage, 0));
   applyExtraLanguage();
 
-  function openArchive() {
+  async function openArchive() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data.session) {
+      const lang = localStorage.getItem("unknown-language") || "en";
+      const messages = {
+        ar: "سجّل الدخول أولًا عشان تقدر تشوف القصص",
+        en: "Please log in to view the stories.",
+        ru: "Войдите в аккаунт, чтобы просматривать истории."
+      };
+      closeArchive();
+      const authMessage = document.getElementById("auth-message");
+      if (authMessage) authMessage.textContent = messages[lang] || messages.en;
+      document.getElementById("account")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     archive.hidden = false;
     document.body.style.overflow = "hidden";
     loadPosts();
@@ -673,6 +687,12 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   document.getElementById("archive-home").addEventListener("click", e => { e.preventDefault(); closeArchive(); window.scrollTo(0,0); });
 
   async function loadPosts() {
+    const { data: authData, error: authError } = await supabaseClient.auth.getSession();
+    if (authError || !authData.session) {
+      postsBox.replaceChildren();
+      return;
+    }
+
     postsBox.replaceChildren();
     const loading = document.createElement("p");
     loading.textContent = t("loadingPosts");
@@ -713,6 +733,8 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
       renderPostComments(post, article);
     });
   }
+
+  window.loadUnknownArchivePosts = loadPosts;
 
   const commentWords = {
     ar: { comments:"التعليقات", placeholder:"اكتب تعليقك...", send:"إرسال", delete:"حذف", login:"سجّل الدخول للتعليق", failed:"تعذر تحميل التعليقات أو إرسالها." },
@@ -916,23 +938,35 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   const loginLink = document.querySelector(".nav-actions .login");
   const card = document.getElementById("open-archive");
 
-  function showArchive() {
-    if (!archive) {
-      console.error("UNKNOWN: archive view element is missing.");
+  async function showArchive() {
+    if (!archive) return;
+
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data.session) {
+      archive.hidden = true;
+      archive.style.display = "none";
+      document.body.style.overflow = "";
+
+      const lang = localStorage.getItem("unknown-language") || "en";
+      const messages = {
+        ar: "سجّل الدخول أولًا عشان تقدر تشوف القصص",
+        en: "Please log in to view the stories.",
+        ru: "Войдите в аккаунт, чтобы просматривать истории."
+      };
+
+      const authMessage = document.getElementById("auth-message");
+      if (authMessage) authMessage.textContent = messages[lang] || messages.en;
+      document.getElementById("account")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+
     archive.hidden = false;
     archive.removeAttribute("hidden");
     archive.style.display = "flex";
     document.body.style.overflow = "hidden";
 
-    if (typeof loadUnknownArchivePosts === "function") {
-      loadUnknownArchivePosts();
-    } else {
-      const box = document.getElementById("unknown-posts-list");
-      if (box) box.textContent = " ";
-      const add = document.getElementById("unknown-add-story");
-      if (add) add.focus();
+    if (typeof window.loadUnknownArchivePosts === "function") {
+      await window.loadUnknownArchivePosts();
     }
   }
 
@@ -944,18 +978,20 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     document.body.style.overflow = "";
   }
 
-  document.addEventListener("click", event => {
+  document.addEventListener("click", async event => {
     const trigger = event.target.closest(
       '#open-archive, a[href="#archive"]'
     );
     if (trigger) {
       event.preventDefault();
-      showArchive();
+      event.stopImmediatePropagation();
+      await showArchive();
       return;
     }
 
     if (event.target.closest("#close-archive, #archive-home")) {
       event.preventDefault();
+      event.stopImmediatePropagation();
       hideArchive();
     }
   }, true);
