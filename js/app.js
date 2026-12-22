@@ -1190,7 +1190,19 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   santa.appendChild(img);
   const bubble = document.createElement("div");
   bubble.id = "unknown-santa-bubble";
+  santa.style.display = "none";
+  bubble.style.display = "none";
   document.body.append(santa, bubble);
+
+  function setTheme(themeId) {
+    const active = themeId === "christmas";
+    santa.style.display = active ? "block" : "none";
+    bubble.style.display = active ? "block" : "none";
+    if (!active) bubble.classList.remove("visible");
+  }
+
+  document.addEventListener("unknown-theme-change", event => setTheme(event.detail?.themeId));
+  setTheme(document.documentElement.dataset.unknownTheme || "original");
 
   let x = innerWidth - 155, y = innerHeight - 100;
   let followSide = -1;

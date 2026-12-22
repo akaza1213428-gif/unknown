@@ -29,8 +29,7 @@
       saved: "Theme saved across the site", saveFailed: "Could not save theme", preview: "Preview only — not published yet",
       cancel: "Cancel", textTitle: "Edit text and appearance", textHint: "Choose a text item to edit it.",
       text: "Text", color: "Text color", size: "Font size", reset: "Reset appearance", save: "Save changes",
-      textSaved: "Changes saved", error: "Save failed", midnight: "Midnight", evergreen: "Evergreen",
-      crimson: "Crimson", ocean: "Ocean", ivory: "Ivory", amethyst: "Amethyst", graphite: "Graphite", solar: "Solar Gold", eidfitr: "Eid al-Fitr", eidadha: "Eid al-Adha", ramadan: "Ramadan", christmas: "Christmas", halloween: "Halloween", october: "6 October"
+      textSaved: "Changes saved", error: "Save failed", original: "Original", eidfitr: "Eid al-Fitr", eidadha: "Eid al-Adha", ramadan: "Ramadan", christmas: "Christmas", halloween: "Halloween", october: "6 October"
     },
     ar: {
       edit: "تعديل الموقع", stop: "إنهاء التعديل", themes: "الثيمات", title: "اختار شكل الموقع",
@@ -38,8 +37,7 @@
       saved: "تم حفظ الثيم على الموقع كله", saveFailed: "تعذّر حفظ الثيم", preview: "معاينة فقط — لم يتم النشر بعد",
       cancel: "إلغاء", textTitle: "تعديل النص والشكل", textHint: "اختار أي نص في الصفحة لتعديله.",
       text: "النص", color: "لون النص", size: "حجم الخط", reset: "إرجاع الشكل الأصلي", save: "حفظ التغييرات",
-      textSaved: "تم حفظ التغييرات", error: "فشل الحفظ", midnight: "منتصف الليل", evergreen: "الأخضر الشتوي",
-      crimson: "القرمزي", ocean: "المحيط", ivory: "العاجي", amethyst: "الجمشت", graphite: "الجرافيت", solar: "الذهبي", eidfitr: "عيد الفطر", eidadha: "عيد الأضحى", ramadan: "رمضان", christmas: "كريسماس", halloween: "هالوين", october: "6 أكتوبر"
+      textSaved: "تم حفظ التغييرات", error: "فشل الحفظ", original: "الأصلي (أبيض وأسود)", eidfitr: "عيد الفطر", eidadha: "عيد الأضحى", ramadan: "رمضان", christmas: "كريسماس", halloween: "هالوين", october: "6 أكتوبر"
     },
     ru: {
       edit: "Редактировать сайт", stop: "Завершить редактирование", themes: "Темы", title: "Выберите тему сайта",
@@ -47,22 +45,14 @@
       saved: "Тема сохранена для всего сайта", saveFailed: "Не удалось сохранить тему", preview: "Предпросмотр — ещё не опубликовано",
       cancel: "Отмена", textTitle: "Изменить текст и оформление", textHint: "Выберите текст на странице.",
       text: "Текст", color: "Цвет текста", size: "Размер шрифта", reset: "Сбросить оформление", save: "Сохранить изменения",
-      textSaved: "Изменения сохранены", error: "Не удалось сохранить", midnight: "Полночь", evergreen: "Хвойная",
-      crimson: "Бордовая", ocean: "Океан", ivory: "Слоновая кость", amethyst: "Аметист", graphite: "Графит", solar: "Золото", eidfitr: "Ид аль-Фитр", eidadha: "Ид аль-Адха", ramadan: "Рамадан", christmas: "Рождество", halloween: "Хэллоуин", october: "6 октября"
+      textSaved: "Изменения сохранены", error: "Не удалось сохранить", original: "Оригинальная (чёрно-белая)", eidfitr: "Ид аль-Фитр", eidadha: "Ид аль-Адха", ramadan: "Рамадан", christmas: "Рождество", halloween: "Хэллоуин", october: "6 октября"
     }
   };
   const words = () => labels[currentLang()] || labels.en;
 
   // Each theme changes the shared design tokens used by every page.
   const THEMES = [
-    { id: "midnight", colors: { bg: "#080A10", surface: "#111722", surface2: "#182130", text: "#F1F4FA", muted: "#9BA8B9", accent: "#C5D2E3", accentText: "#101722", border: "#2A3749", glow: "#526A8E" } },
-    { id: "evergreen", colors: { bg: "#07130F", surface: "#0D2119", surface2: "#142D20", text: "#F7F3E9", muted: "#B1BCAE", accent: "#D8B66A", accentText: "#17120A", border: "#31543A", glow: "#214832" } },
-    { id: "crimson", colors: { bg: "#170B10", surface: "#27131B", surface2: "#351B26", text: "#F9EEF1", muted: "#C2A7AF", accent: "#E0A2B0", accentText: "#241018", border: "#59313F", glow: "#8E354F" } },
-    { id: "ocean", colors: { bg: "#061522", surface: "#0C2638", surface2: "#12344B", text: "#EAF7FF", muted: "#A5C1D1", accent: "#62CBE0", accentText: "#06202B", border: "#28536A", glow: "#17617C" } },
-    { id: "ivory", colors: { bg: "#F1EBDD", surface: "#FFF9EE", surface2: "#E8DDCA", text: "#29231D", muted: "#76695B", accent: "#8D4336", accentText: "#FFFFFF", border: "#D0BEA5", glow: "#D6B18A" } },
-    { id: "amethyst", colors: { bg: "#120D20", surface: "#211832", surface2: "#2D2045", text: "#F4EEFF", muted: "#B8AACD", accent: "#C4A5FF", accentText: "#1D1131", border: "#47345F", glow: "#6D4BA1" } },
-    { id: "graphite", colors: { bg: "#171A1E", surface: "#232A30", surface2: "#2C353D", text: "#F0F3F5", muted: "#AAB4BC", accent: "#A9C6D8", accentText: "#101A20", border: "#46535D", glow: "#4D6A7C" } },
-    { id: "solar", colors: { bg: "#141109", surface: "#242012", surface2: "#332C18", text: "#FFF8E6", muted: "#C8BA93", accent: "#F2C75C", accentText: "#241A05", border: "#66552D", glow: "#80621E" } },
+    { id: "original", colors: { bg: "#080808", surface: "#111111", surface2: "#181818", text: "#F5F5F5", muted: "#999999", accent: "#FFFFFF", accentText: "#080808", border: "#292929", glow: "#777777" } },
     { id: "eidfitr", colors: { bg: "#FFF7E8", surface: "#FFFFFF", surface2: "#FBE8C7", text: "#49351F", muted: "#8B7458", accent: "#D99B35", accentText: "#271A0A", border: "#EAD4AE", glow: "#F2C66D" } },
     { id: "eidadha", colors: { bg: "#F0F6EC", surface: "#FFFFFF", surface2: "#DFEBDD", text: "#203B2B", muted: "#6C846F", accent: "#B58A3A", accentText: "#172719", border: "#C8DCC6", glow: "#6C9A72" } },
     { id: "ramadan", colors: { bg: "#09152C", surface: "#122443", surface2: "#1A3154", text: "#FFF5D9", muted: "#C2B58F", accent: "#E7BD61", accentText: "#241A08", border: "#405477", glow: "#B68A38" } },
@@ -79,13 +69,13 @@
   let selectedStyleKey = null;
   let originalText = "";
   let resetStyle = false;
-  let activeThemeId = "evergreen";
-  let savedThemeId = "evergreen";
+  let activeThemeId = "original";
+  let savedThemeId = "original";
 
   const themeStyle = document.createElement("style");
   themeStyle.id = "unknown-global-theme-style";
   themeStyle.textContent = `
-    body { background: radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--glow) 38%, transparent), transparent 62%), var(--bg) !important; color:var(--text)!important; }
+    body { background:var(--bg)!important; color:var(--text)!important; }
     body::before { opacity:.10!important; }
     .navbar, footer, .unknown-archive-header, .unknown-archive-bottom { background:var(--bg)!important; color:var(--text)!important; border-color:var(--border)!important; }
     .navbar a, footer a, footer p { color:var(--text); }
@@ -185,6 +175,7 @@
     activeThemeId = theme.id;
     renderThemeChoices();
     applyFestivalDecor(theme.id);
+    document.dispatchEvent(new CustomEvent("unknown-theme-change", { detail: { themeId: theme.id } }));
   }
 
   function themeFromRows(rows) {
@@ -258,10 +249,9 @@
     }
     const rows = data || [];
     const globalTheme = themeFromRows(rows.filter(row => row.page_path === GLOBAL_PAGE));
-    if (globalTheme) {
-      savedThemeId = globalTheme.id;
-      applyTheme(globalTheme);
-    }
+    const selectedTheme = globalTheme || THEMES.find(theme => theme.id === "original");
+    savedThemeId = selectedTheme.id;
+    applyTheme(selectedTheme);
     rows.filter(row => row.page_path === pagePath).forEach(applyDesign);
   }
 
