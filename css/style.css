@@ -669,12 +669,13 @@ body > * {
 /* UNKNOWN cartoon Santa */
 #unknown-santa {
   position:fixed; left:0; top:0; z-index:200000;
-  width:58px; height:70px; padding:0;
+  width:24px; height:24px; padding:0;
   border:0; background:transparent; cursor:pointer;
-  will-change:transform;
+  overflow:visible; will-change:transform;
 }
 #unknown-santa img {
-  display:block; width:100%; height:100%;
+  position:absolute; left:-17px; top:-23px;
+  display:block; width:58px; height:70px; max-width:none;
   object-fit:contain; pointer-events:none;
 }
 #unknown-santa-bubble {
@@ -686,5 +687,5 @@ body > * {
 }
 #unknown-santa-bubble.visible {opacity:1}
 @media(max-width:600px) {
-  #unknown-santa {width:48px;height:58px}
+  #unknown-santa {width:24px;height:24px}
 }

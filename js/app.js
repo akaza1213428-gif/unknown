@@ -1153,7 +1153,8 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
   bubble.id = "unknown-santa-bubble";
   document.body.append(santa, bubble);
 
-  let x = innerWidth - 90, y = innerHeight - 110;
+  let x = innerWidth - 155, y = innerHeight - 100;
+  let followSide = -1;
   let tx = x, ty = y, timer;
   const words = {
     ar: ["هو هو هو! عيد ميلاد سعيد!", "الحقني لو تقدر!"],
@@ -1172,14 +1173,20 @@ setLanguage(localStorage.getItem("unknown-language") || "en");
     x += (tx-x)*.10;
     y += (ty-y)*.10;
     santa.style.transform = `translate3d(${x}px,${y}px,0)`;
-    bubble.style.left = Math.max(8,x-120)+"px";
+    bubble.style.left = Math.max(8,x-90)+"px";
     bubble.style.top = Math.max(8,y-42)+"px";
     requestAnimationFrame(move);
   }
   document.addEventListener("pointermove", e => {
     if(e.pointerType==="touch") return;
-    tx=Math.max(5,Math.min(innerWidth-65,e.clientX-55));
-    ty=Math.max(5,Math.min(innerHeight-75,e.clientY-35));
+    if (e.clientX < 145) followSide = 1;
+    else if (e.clientX > innerWidth - 145) followSide = -1;
+
+    tx = followSide < 0
+      ? Math.max(8, e.clientX - 125)
+      : Math.min(innerWidth - 65, e.clientX + 65);
+
+    ty = Math.max(24, Math.min(innerHeight - 48, e.clientY - 24));
   },{passive:true});
   santa.addEventListener("click",say);
   move();
