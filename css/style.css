@@ -663,3 +663,55 @@ body > * {
   background: #a52d36;
   color: white;
 }
+
+
+/* UNKNOWN Christmas Santa companion */
+#unknown-santa {
+  position: fixed;
+  left: 22px;
+  top: 72%;
+  z-index: 200000;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d8b66a;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e8, #d8b66a);
+  box-shadow: 0 5px 24px #0008, 0 0 18px #d8b66a66;
+  font-size: 35px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: left .35s ease, top .35s ease, transform .25s ease;
+}
+#unknown-santa:hover { transform: scale(1.12) rotate(-8deg); }
+#unknown-santa.jumping { animation: unknownSantaJump .55s ease; }
+#unknown-santa-bubble {
+  position: fixed;
+  z-index: 200001;
+  max-width: 210px;
+  padding: 10px 14px;
+  border: 1px solid #d8b66a;
+  border-radius: 13px;
+  background: #0d2119;
+  color: #fff4d7;
+  font: 13px/1.5 inherit;
+  box-shadow: 0 5px 22px #0008;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+#unknown-santa-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes unknownSantaJump {
+  0%,100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-24px) rotate(-12deg) scale(1.12); }
+  70% { transform: translateY(3px) rotate(8deg); }
+}
+@media (max-width: 600px) {
+  #unknown-santa { width: 49px; height: 49px; font-size: 29px; }
+}
