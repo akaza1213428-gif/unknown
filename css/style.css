@@ -498,3 +498,168 @@ html[dir="rtl"] .unknown-archive-card { text-align: right; align-items: flex-sta
   font-size: 13px;
   font-weight: 700;
 }
+
+
+/* UNKNOWN CHRISTMAS THEME 2026 */
+:root {
+  --bg: #07130f;
+  --surface: #0d2119;
+  --border: #244332;
+  --text: #f7f3e9;
+  --muted: #b1bcae;
+  --white: #d8b66a;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, #214832 0%, transparent 55%),
+    #07130f;
+  color: #f7f3e9;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 70%, #fff, transparent),
+    radial-gradient(3px 3px at 60% 35%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 15%, #fff, transparent),
+    radial-gradient(2px 2px at 75% 80%, #fff, transparent),
+    radial-gradient(3px 3px at 45% 90%, #fff, transparent);
+  background-size: 280px 280px;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  background: #07130fdd;
+  border-bottom-color: #31543a;
+}
+
+.logo span,
+.hero h1 span {
+  color: #c7a65c;
+}
+
+.live-dot {
+  background: #d8b66a;
+  box-shadow: 0 0 14px #d8b66a;
+}
+
+.signup, .primary-button, .unknown-add-button {
+  background: #a52d36;
+  color: #fff;
+  border-color: #d8b66a;
+}
+
+.signup:hover, .primary-button:hover {
+  background: #c13b43;
+}
+
+#language {
+  border-color: #806b3b;
+  color: #f7f3e9;
+}
+
+.collection-card,
+.unknown-archive-card {
+  background: #0d2119;
+  border-color: #31543a;
+  color: #f7f3e9;
+}
+
+.collection-card.featured {
+  background: #142d20;
+  border-color: #a52d36;
+}
+
+.collection-card:hover,
+.unknown-archive-card:hover {
+  border-color: #d8b66a;
+  box-shadow: 0 10px 35px #0005;
+}
+
+.card-number,
+.count {
+  color: #d8b66a;
+}
+
+.collection-card h3,
+.unknown-card-title {
+  color: #f4dfad;
+}
+
+.quote {
+  background: linear-gradient(135deg, #123b29, #071d15);
+  color: #f7f3e9;
+  border-color: #31543a;
+}
+
+.quote .section-label,
+.quote span {
+  color: #d8b66a;
+}
+
+.intro, .archive, .join, footer {
+  border-color: #244332;
+}
+
+.unknown-archive-view {
+  background: #07130f;
+}
+
+.unknown-archive-header,
+.unknown-archive-bottom {
+  background: #0b1b13;
+  border-color: #31543a;
+}
+
+.unknown-post-card {
+  background: #0d2119;
+  border-color: #31543a;
+}
+
+.unknown-post-card h3 {
+  color: #e6c779;
+}
+
+.unknown-story-form {
+  background: #0d2119;
+  border-color: #b18c48;
+}
+
+.unknown-story-form input:not([type=checkbox]),
+.unknown-story-form textarea {
+  background: #07130f;
+  border-color: #31543a;
+}
+
+.unknown-delete-story-button,
+.unknown-delete-button {
+  background: #a52d36;
+  color: white;
+  border: 1px solid #d8b66a;
+}
+
+.auth-panel input {
+  background: #0d2119;
+  border-color: #31543a;
+}
+
+.auth-buttons button {
+  background: #a52d36;
+  border: 1px solid #d8b66a;
+}
+
+::selection {
+  background: #a52d36;
+  color: white;
+}
