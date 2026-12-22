@@ -1,0 +1,169 @@
+/* ZERO — seasonal profile theme */
+body.howami-body[data-season="christmas"] {
+  background: radial-gradient(ellipse at 50% -15%, #214832 0%, transparent 55%), #07130f;
+  color: #f7f3e9;
+}
+body.howami-body[data-season="christmas"] .navbar {
+  background: #07130fdd;
+  border-bottom-color: #31543a;
+}
+body.howami-body[data-season="christmas"] .logo span {
+  color: #d8b66a;
+}
+body.howami-body[data-season="christmas"] #language {
+  background: #0d2119;
+  border-color: #806b3b;
+  color: #f7f3e9;
+}
+body.howami-body[data-season="christmas"] .howami-page {
+  background: radial-gradient(ellipse at 75% 20%, #183b28 0%, transparent 50%), linear-gradient(145deg, #07130f, #0b1c13);
+  color: #f7f3e9;
+}
+body.howami-body[data-season="christmas"] .howami-eyebrow {
+  color: #d8b66a;
+}
+body.howami-body[data-season="christmas"] .howami-content h1 {
+  color: #f4dfad;
+  text-shadow: 0 8px 35px #d8b66a22;
+}
+body.howami-body[data-season="christmas"] .howami-divider {
+  background: linear-gradient(90deg, #a52d36, #d8b66a);
+}
+body.howami-body[data-season="christmas"] .howami-bio {
+  color: #e5e0d4;
+}
+body.howami-body[data-season="christmas"] .howami-bio p:first-child {
+  color: #f4dfad;
+}
+body.howami-body[data-season="christmas"] .howami-signature {
+  color: #d8b66a;
+  border-top-color: #31543a;
+}
+body.howami-body[data-season="christmas"] .howami-back {
+  color: #f4dfad;
+  border-color: #a52d36;
+}
+body.howami-body[data-season="christmas"] footer {
+  border-color: #244332;
+  background: #07130f;
+}
+body.howami-body[data-season="christmas"] footer p,
+body.howami-body[data-season="christmas"] footer > a:last-child {
+  color: #b1bcae;
+}
+
+/* Black theme is ready for after Christmas: change data-season to black */
+body.howami-body[data-season="black"] {
+  background: #080808;
+  color: #f5f5f5;
+}
+body.howami-body[data-season="black"]::before { display: none; }
+body.howami-body[data-season="black"] .navbar,
+body.howami-body[data-season="black"] footer {
+  background: #080808;
+  border-color: #292929;
+}
+body.howami-body[data-season="black"] .logo span { color: #999; }
+body.howami-body[data-season="black"] .howami-page {
+  background: radial-gradient(ellipse at 75% 20%, #191919 0%, transparent 55%), #080808;
+  color: #f5f5f5;
+}
+body.howami-body[data-season="black"] .howami-eyebrow,
+body.howami-body[data-season="black"] .howami-signature { color: #999; }
+body.howami-body[data-season="black"] .howami-content h1 { color: #f5f5f5; }
+body.howami-body[data-season="black"] .howami-divider { background: #888; }
+body.howami-body[data-season="black"] .howami-bio { color: #ccc; }
+body.howami-body[data-season="black"] .howami-bio p:first-child { color: white; }
+body.howami-body[data-season="black"] .howami-signature { border-color: #292929; }
+body.howami-body[data-season="black"] .howami-back {
+  color: white;
+  border-color: #777;
+}
+body.howami-body[data-season="black"] #language {
+  background: #111;
+  color: white;
+  border-color: #444;
+}
+
+.howami-page {
+  min-height: calc(100vh - 182px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 85px 12%;
+  border-top: 1px solid #31543a;
+}
+.howami-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+.howami-decoration {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid #d8b66a22;
+  border-radius: 50%;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 32px #a52d3609, 0 0 0 72px #d8b66a08;
+  pointer-events: none;
+}
+.howami-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+.howami-content h1 {
+  margin: 22px 0 12px;
+  font-size: clamp(100px, 19vw, 210px);
+  line-height: .9;
+  letter-spacing: -.09em;
+  font-weight: 800;
+}
+.howami-divider {
+  width: 85px;
+  height: 3px;
+  margin: 35px 0;
+}
+.howami-bio {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 2.15;
+}
+.howami-bio p { margin: 0 0 13px; }
+.howami-signature {
+  display: inline-block;
+  margin-top: 32px;
+  padding-top: 15px;
+  border-top: 1px solid;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+.howami-back {
+  display: block;
+  width: fit-content;
+  margin-top: 25px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid;
+  font-size: 12px;
+  transition: .2s;
+}
+.howami-back:hover { opacity: .7; }
+html[dir="rtl"] .howami-page { text-align: right; }
+html[dir="rtl"] .howami-decoration { right: auto; left: -100px; }
+html[dir="rtl"] .howami-content h1 { letter-spacing: 0; }
+html[dir="rtl"] .howami-eyebrow,
+html[dir="rtl"] .howami-signature { letter-spacing: 1px; }
+
+@media(max-width:800px) {
+  .howami-page { min-height: calc(100vh - 150px); padding: 65px 7%; }
+  .howami-content h1 { font-size: clamp(90px, 25vw, 150px); }
+  .howami-bio { font-size: 14px; line-height: 2; }
+  .howami-decoration { width: 230px; height: 230px; right: -120px; }
+  html[dir="rtl"] .howami-decoration { right: auto; left: -120px; }
+}

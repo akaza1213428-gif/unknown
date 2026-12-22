@@ -18,6 +18,7 @@ const translations = {
   en: {
     archive: "Archive",
     about: "About",
+    howami: "Who am I",
     mysteries: "Mysteries",
     login: "Log in",
     signup: "Join us ↗️",
@@ -56,6 +57,7 @@ const translations = {
   ar: {
     archive: "الأرشيف",
     about: "عن الموقع",
+    howami: "من أنا",
     mysteries: "الألغاز",
     login: "تسجيل الدخول",
     signup: "انضم إلينا ↗️",
@@ -94,6 +96,7 @@ const translations = {
   ru: {
     archive: "Архив",
     about: "О проекте",
+    howami: "Кто я",
     mysteries: "Загадки",
     login: "Войти",
     signup: "Присоединиться ↗️",

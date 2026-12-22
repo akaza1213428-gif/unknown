@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <title>ZERO — UNKNOWN</title>
+  <link rel="stylesheet" href="css/style.css?v=20261222c">
+  <link rel="stylesheet" href="css/howami.css?v=20261222a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="howami-body" data-season="christmas">
+
+<header class="navbar">
+  <a class="logo" href="index.html">UNKNOWN<span>.</span></a>
+  <nav>
+    <a href="index.html#archive" data-i18n="archive">Archive</a>
+    <a href="index.html#about" data-i18n="about">About</a>
+    <a href="howami.html" data-i18n="howami">Who am I</a>
+  </nav>
+  <div class="nav-actions">
+    <select id="language" aria-label="Language">
+      <option value="en">EN</option>
+      <option value="ar">AR</option>
+      <option value="ru">RU</option>
+    </select>
+  </div>
+</header>
+
+<main class="howami-page">
+  <div class="howami-decoration" aria-hidden="true"></div>
+  <section class="howami-content">
+    <div class="howami-eyebrow" data-i18n="label">A LITTLE ABOUT ME</div>
+    <h1>ZERO</h1>
+    <div class="howami-divider"></div>
+
+    <div class="howami-bio">
+      <p data-i18n="bio1">I am Zero</p>
+      <p data-i18n="bio2">I do not try to explain everything about myself</p>
+      <p data-i18n="bio3">Some things are better left between the lines</p>
+      <p data-i18n="bio4">Not every question needs an answer and not every person has to be understood right away</p>
+      <p data-i18n="bio5">You may know the name but that does not mean you know the person behind it</p>
+      <p data-i18n="bio6">I made this website because I believe everyone has a side nobody knows about and that is normal</p>
+      <p data-i18n="bio7">Only a few people I love know anything about me (used motor oil)</p>
+      <p data-i18n="bio8">And that is enough for you to know about me</p>
+    </div>
+
+    <div class="howami-signature" data-i18n="signature">A PERSON BEHIND THE NAME</div>
+    <a class="howami-back" href="index.html" data-i18n="back">Return to UNKNOWN ↗</a>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="index.html">UNKNOWN<span>.</span></a>
+  <p data-i18n="footer">THE HUMAN ARCHIVE © 2026</p>
+  <a href="index.html" data-i18n="back">Return to UNKNOWN ↗</a>
+</footer>
+
+<script>
+const translations = {
+  en: {
+    archive:"Archive", about:"About", howami:"Who am I",
+    label:"A LITTLE ABOUT ME",
+    bio1:"I am Zero",
+    bio2:"I do not try to explain everything about myself",
+    bio3:"Some things are better left between the lines",
+    bio4:"Not every question needs an answer and not every person has to be understood right away",
+    bio5:"You may know the name but that does not mean you know the person behind it",
+    bio6:"I made this website because I believe everyone has a side nobody knows about and that is normal",
+    bio7:"Only a few people I love know anything about me (used motor oil)",
+    bio8:"And that is enough for you to know about me",
+    signature:"A PERSON BEHIND THE NAME",
+    back:"Return to UNKNOWN ↗",
+    footer:"THE HUMAN ARCHIVE © 2026"
+  },
+  ar: {
+    archive:"الأرشيف", about:"عن الموقع", howami:"من أنا",
+    label:"نبذة بسيطة عني",
+    bio1:"أنا زيرو",
+    bio2:"مش بحاول أشرح كل حاجة عن نفسي",
+    bio3:"في حاجات أفضل تفضل بين السطور",
+    bio4:"مش كل سؤال محتاج إجابة ومش كل شخص لازم يكون مفهوم من أول مرة",
+    bio5:"ممكن تعرف الاسم لكن ده مش معناه إنك عرفت صاحبه",
+    bio6:"عملت الموقع ده عشان أنا مؤمن إن كل شخص عنده جانب محدش يعرف عنه وده طبيعي",
+    bio7:"ومفيش حد عارف عني حاجة غير حبة ناس بحبهم (زيت سيارات مستعمل)",
+    bio8:"وكده تكون عرفت عني بما يكفي",
+    signature:"إنسان وراء الاسم",
+    back:"العودة إلى UNKNOWN ↗",
+    footer:"الأرشيف الإنساني © 2026"
+  },
+  ru: {
+    archive:"Архив", about:"О проекте", howami:"Кто я",
+    label:"НЕМНОГО ОБО МНЕ",
+    bio1:"Я Зеро",
+    bio2:"Я не пытаюсь объяснять о себе всё",
+    bio3:"Некоторые вещи лучше оставить между строк",
+    bio4:"Не на каждый вопрос нужен ответ и не каждого человека нужно понимать с первого взгляда",
+    bio5:"Ты можешь знать имя но это не значит что знаешь человека за ним",
+    bio6:"Я создал этот сайт потому что верю что у каждого есть сторона которую никто не знает и это нормально",
+    bio7:"Обо мне знают только несколько дорогих мне людей (отработанное автомобильное масло)",
+    bio8:"И этого достаточно чтобы немного узнать обо мне",
+    signature:"ЧЕЛОВЕК ЗА ИМЕНЕМ",
+    back:"Вернуться в UNKNOWN ↗",
+    footer:"ЧЕЛОВЕЧЕСКИЙ АРХИВ © 2026"
+  }
+};
+
+const selector = document.getElementById("language");
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+  });
+  selector.value = lang;
+  document.title = "ZERO — UNKNOWN";
+  localStorage.setItem("unknown-language", lang);
+}
+selector.addEventListener("change", e => setLanguage(e.target.value));
+setLanguage(localStorage.getItem("unknown-language") || "en");
+</script>
+</body>
+</html>
