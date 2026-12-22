@@ -53,12 +53,12 @@
   // Each theme changes the shared design tokens used by every page.
   const THEMES = [
     { id: "original", colors: { bg: "#080808", surface: "#111111", surface2: "#181818", text: "#F5F5F5", muted: "#999999", accent: "#FFFFFF", accentText: "#080808", border: "#292929", glow: "#777777" } },
-    { id: "eidfitr", colors: { bg: "#FFF7E8", surface: "#FFFFFF", surface2: "#FBE8C7", text: "#49351F", muted: "#8B7458", accent: "#D99B35", accentText: "#271A0A", border: "#EAD4AE", glow: "#F2C66D" } },
-    { id: "eidadha", colors: { bg: "#F0F6EC", surface: "#FFFFFF", surface2: "#DFEBDD", text: "#203B2B", muted: "#6C846F", accent: "#B58A3A", accentText: "#172719", border: "#C8DCC6", glow: "#6C9A72" } },
-    { id: "ramadan", colors: { bg: "#09152C", surface: "#122443", surface2: "#1A3154", text: "#FFF5D9", muted: "#C2B58F", accent: "#E7BD61", accentText: "#241A08", border: "#405477", glow: "#B68A38" } },
-    { id: "christmas", colors: { bg: "#071710", surface: "#10291D", surface2: "#193A29", text: "#F7F5E9", muted: "#B8C9B8", accent: "#D6B45D", accentText: "#1A1609", border: "#355A42", glow: "#A52D36" } },
-    { id: "halloween", colors: { bg: "#160D20", surface: "#281633", surface2: "#392047", text: "#FFF1DF", muted: "#C2A9C8", accent: "#FF8A32", accentText: "#241006", border: "#5C3569", glow: "#9D4BC0" } },
-    { id: "october", colors: { bg: "#101B18", surface: "#1B2B26", surface2: "#273A33", text: "#F5F2E8", muted: "#B7C2B8", accent: "#D5B34D", accentText: "#1A1A10", border: "#42584C", glow: "#9B3434" } }
+    { id: "eidfitr", colors: { bg: "#063F46", surface: "#07545D", surface2: "#0B6870", text: "#F2FFFF", muted: "#B8E4E2", accent: "#E9C46A", accentText: "#17383A", border: "#277A7C", glow: "#54D6C8" } },
+    { id: "eidadha", colors: { bg: "#DDF3FF", surface: "#F5FBFF", surface2: "#C5E8FA", text: "#153B58", muted: "#52758C", accent: "#238BC5", accentText: "#FFFFFF", border: "#A5D4EC", glow: "#70C8F2" } },
+    { id: "ramadan", colors: { bg: "#24113D", surface: "#351B54", surface2: "#49266C", text: "#FFF8E8", muted: "#D1B9E8", accent: "#E5B94F", accentText: "#24113D", border: "#69468A", glow: "#B77BFF" } },
+    { id: "christmas", colors: { bg: "#07552F", surface: "#0B6B3C", surface2: "#14834D", text: "#FFFFFF", muted: "#D5F0DF", accent: "#E32636", accentText: "#FFFFFF", border: "#38A66B", glow: "#FF3348" } },
+    { id: "halloween", colors: { bg: "#17100A", surface: "#29190D", surface2: "#40230D", text: "#FFF2DF", muted: "#D1A77C", accent: "#FF7900", accentText: "#17100A", border: "#754014", glow: "#FF9B27" } },
+    { id: "october", colors: { bg: "#FFFFFF", surface: "#F3F3F3", surface2: "#E5E5E5", text: "#111111", muted: "#555555", accent: "#D71920", accentText: "#FFFFFF", border: "#CCCCCC", glow: "#D71920" } }
   ];
 
   let moderator = null;
